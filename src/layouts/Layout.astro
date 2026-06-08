@@ -17,7 +17,6 @@ const { title = "TaskFlow Pro" } = Astro.props;
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		
-		<!-- Google Fonts Inter for fallback typography -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
@@ -25,6 +24,7 @@ const { title = "TaskFlow Pro" } = Astro.props;
 		<title>{title}</title>
 	</head>
 	<body class="bg-canvas text-ink antialiased">
+		<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-pill">Skip to main content</a>
 		<slot />
 	</body>
 </html>

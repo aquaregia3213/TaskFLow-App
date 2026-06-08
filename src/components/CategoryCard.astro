@@ -13,7 +13,7 @@ const { id, name, countId, colorClass, iconSvg } = Astro.props;
 <div 
   id={`category-card-${id}`}
   data-category={id}
-  class="category-card bg-canvas border border-hairline rounded-lg p-6 select-none cursor-pointer flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] outline-none group"
+  class="category-card bg-canvas border border-hairline rounded-lg p-6 select-none cursor-pointer flex flex-col justify-between transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none group"
 >
   <div>
     <!-- Top Icon (1:1 crop box) -->

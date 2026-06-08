@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --color-canvas: #ffffff;
   --color-primary: #0066cc;
   --color-primary-focus: #0071e3;
   --color-primary-on-dark: #2997ff;
@@ -31,14 +32,16 @@
   --radius-lg: 18px;
   --radius-pill: 9999px;
 
-  --spacing-xxs: 4px;
-  --spacing-xs: 8px;
-  --spacing-sm: 12px;
-  --spacing-md: 17px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-  --spacing-xxl: 48px;
-  --spacing-section: 80px;
+  --color-canvas: #ffffff;
+
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 17px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-section: 80px;
 }
 
 /* Base custom styles and Apple-inspired reset */
@@ -61,7 +64,7 @@ body {
   font-size: 56px;
   font-weight: 600;
   line-height: 1.07;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.28px;
 }
 
 @utility text-display-lg {
@@ -69,7 +72,7 @@ body {
   font-size: 40px;
   font-weight: 600;
   line-height: 1.10;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 @utility text-display-md {
@@ -144,9 +147,9 @@ body {
   }
 }
 
-/* Single allowed drop shadow - for product cards and display assets only */
+/* Single allowed drop shadow - matches DESIGN spec exactly */
 @utility apple-product-shadow {
-  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.16);
+  box-shadow: rgba(0, 0, 0, 0.22) 3px 5px 30px 0;
 }
 
 /* Hide scrollbar utility */

@@ -1,6 +1,6 @@
 ---
 ---
-<header class="sticky top-0 z-50 h-11 bg-surface-black text-on-dark select-none border-b border-[#333333]">
+  <header class="sticky top-0 z-50 h-11 bg-surface-black text-on-dark select-none">
   <div class="mx-auto flex h-full max-w-[1024px] items-center justify-between px-6 md:px-8">
     
     <!-- Logo -->
@@ -23,22 +23,22 @@
     <!-- Right-aligned Icons and Menu Trigger -->
     <div class="flex items-center space-x-4">
       <button class="text-[#cccccc] hover:text-white transition-colors duration-200" aria-label="Search">
-        <svg class="h-4.5 w-4.5 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="h-[18px] w-[18px] fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
       </button>
       <button class="text-[#cccccc] hover:text-white transition-colors duration-200 relative" aria-label="Bag">
-        <svg class="h-4.5 w-4.5 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="h-[18px] w-[18px] fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <path d="M16 10a4 4 0 0 1-8 0"></path>
         </svg>
-        <span id="nav-todo-badge" class="absolute -top-1.5 -right-1.5 hidden h-3.5 w-3.5 items-center justify-center rounded-full bg-primary text-[9px] font-semibold text-white">0</span>
+        <span id="nav-todo-badge" class="absolute -top-[6px] -right-[6px] hidden h-[14px] w-[14px] items-center justify-center rounded-full bg-primary text-[9px] font-semibold text-white">0</span>
       </button>
       
       <!-- Mobile hamburger -->
-      <button id="mobile-menu-toggle" class="block md:hidden text-[#cccccc] hover:text-white focus:outline-none" aria-label="Toggle Menu">
+      <button id="mobile-menu-toggle" class="block md:hidden text-[#cccccc] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50" aria-label="Toggle Menu">
         <svg class="h-5 w-5 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
           <line x1="3" y1="12" x2="21" y2="12" id="line1" class="transition-transform duration-300"></line>
           <line x1="3" y1="6" x2="21" y2="6" id="line2" class="transition-transform duration-300"></line>
@@ -49,7 +49,7 @@
   </div>
 
   <!-- Mobile Dropdown Menu -->
-  <div id="mobile-menu" class="fixed inset-x-0 top-11 bottom-0 z-40 hidden bg-surface-black px-8 py-6 transition-all duration-300 ease-in-out md:hidden">
+  <div id="mobile-menu" class="fixed inset-x-0 top-11 bottom-0 z-40 hidden bg-surface-black px-8 py-6 transition-[transform,visibility] duration-300 ease-in-out md:hidden">
     <nav class="flex flex-col space-y-6 text-[28px] font-normal tracking-[-0.01em] text-white">
       <a href="#" class="mobile-nav-link border-b border-[#222] pb-4">Overview</a>
       <a href="#dashboard" class="mobile-nav-link border-b border-[#222] pb-4">Dashboard</a>
