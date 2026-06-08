@@ -1,0 +1,6 @@
+Source: https://github.com/tailwindlabs/tailwindcss.com
+Commit: 100f7a00cdce460ffb4ac1ea7f1a1faa867487dc
+Commit-Date: 2026-06-08 10:28:12 +0200
+Docs-Path: src/docs
+Index-Path: src/app/(docs)/docs/index.tsx
+Snapshot-Date: 2026-06-08

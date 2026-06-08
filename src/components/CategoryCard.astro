@@ -1,0 +1,48 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  countId: string;
+  colorClass: string;
+  iconSvg: string;
+}
+
+const { id, name, countId, colorClass, iconSvg } = Astro.props;
+---
+
+<div 
+  id={`category-card-${id}`}
+  data-category={id}
+  class="category-card bg-canvas border border-hairline rounded-lg p-6 select-none cursor-pointer flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] outline-none group"
+>
+  <div>
+    <!-- Top Icon (1:1 crop box) -->
+    <div class={`h-11 w-11 rounded-sm flex items-center justify-center text-white ${colorClass} transition-transform duration-300 group-hover:scale-110`} aria-hidden="true">
+      <Fragment set:html={iconSvg} />
+    </div>
+    
+    <!-- Title & Details -->
+    <div class="mt-6">
+      <h3 class="text-body-strong-apple text-ink font-semibold tracking-[-0.374px]">{name}</h3>
+      <p class="text-caption-apple text-ink-muted-48 mt-1 tracking-[-0.224px]">
+        <span id={countId} class="font-semibold text-ink">0</span> tasks active
+      </p>
+    </div>
+  </div>
+
+  <!-- Bottom CTA/Link -->
+  <div class="mt-8 flex items-center text-primary text-caption-apple font-normal group-hover:translate-x-1 transition-transform duration-200">
+    <span class="tracking-[-0.224px]">View Category</span>
+    <svg class="h-3 w-3 ml-1 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </div>
+</div>
+
+<style>
+  /* Selected active state */
+  .category-card.active-category {
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 20px -5px rgba(0, 102, 204, 0.12);
+  }
+</style>

@@ -1,0 +1,230 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GlobalNav from '../components/GlobalNav.astro';
+import SubNav from '../components/SubNav.astro';
+import TaskDashboard from '../components/TaskDashboard.astro';
+---
+
+<Layout title="TaskFlow Pro — Reminders, beautiful and simple.">
+  
+  <!-- Global Navigation -->
+  <GlobalNav />
+
+  <!-- Frosted Sub-Navigation -->
+  <SubNav />
+
+  <!-- Section 1: Hero Tile (Light full-bleed) -->
+  <section class="relative bg-canvas text-ink overflow-hidden py-24 select-none border-b border-hairline">
+    <div class="mx-auto max-w-[1024px] px-6 md:px-8 text-center flex flex-col items-center">
+      
+      <!-- Headline & Tagline -->
+      <h1 class="text-hero-display text-ink font-semibold tracking-[-0.03em] max-w-2xl leading-none">
+        Reminders.<br />Beautifully simple.
+      </h1>
+      <p class="text-lead text-ink-muted-48 mt-4 max-w-xl tracking-[-0.224px]">
+        Your day, curated like a gallery. TaskFlow Pro segments work, wellness, and life into a premium, minimalist grid.
+      </p>
+
+      <!-- CTAs (Two Action Blue Pills) -->
+      <div class="mt-8 flex items-center justify-center gap-4">
+        <a 
+          href="#dashboard" 
+          class="bg-primary text-white text-body-apple px-6 py-2.5 rounded-pill font-normal hover:bg-primary-focus active:scale-95 transition-all duration-150 shadow-sm"
+        >
+          Open Dashboard
+        </a>
+        <a 
+          href="#features" 
+          class="border border-primary text-primary text-body-apple px-6 py-2.5 rounded-pill font-normal hover:bg-canvas-parchment active:scale-95 transition-all duration-150"
+        >
+          Learn more
+        </a>
+      </div>
+
+      <!-- Hero Visual Representation (Product Render style resting on a surface with drop shadow) -->
+      <div class="mt-16 w-full max-w-3xl relative">
+        <div class="bg-canvas border border-hairline rounded-lg overflow-hidden apple-product-shadow transition-all duration-500 hover:scale-[1.01] select-none text-left">
+          
+          <!-- Mock Window Header -->
+          <div class="bg-canvas-parchment border-b border-hairline px-6 py-3.5 flex items-center justify-between">
+            <div class="flex items-center space-x-1.5">
+              <span class="h-3.5 w-3.5 rounded-full bg-[#ff5f56]"></span>
+              <span class="h-3.5 w-3.5 rounded-full bg-[#ffbd2e]"></span>
+              <span class="h-3.5 w-3.5 rounded-full bg-[#27c93f]"></span>
+            </div>
+            <span class="text-fine-print text-ink-muted-48 font-medium">TaskFlow Workspace</span>
+            <div class="w-12"></div>
+          </div>
+          
+          <!-- Mock Window Body -->
+          <div class="p-6 md:p-8 bg-canvas grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Sidebar -->
+            <div class="space-y-4">
+              <div class="bg-canvas-parchment rounded-sm p-3 border border-hairline">
+                <span class="text-[11px] font-semibold text-ink-muted-48 uppercase tracking-wider block">Today's Focus</span>
+                <span class="text-display-md text-ink font-semibold tracking-tight mt-1 block">4 <span class="text-caption-apple font-normal text-ink-muted-48">active</span></span>
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-caption-apple px-2 py-1.5 rounded-sm bg-canvas-parchment text-primary font-semibold">
+                  <span>Inbox</span>
+                  <span class="text-[11px] bg-primary text-white rounded-full px-1.5 py-0.5">3</span>
+                </div>
+                <div class="flex items-center justify-between text-caption-apple px-2 py-1.5 text-ink-muted-80">
+                  <span>Work</span>
+                  <span class="text-[11px] text-ink-muted-48">2</span>
+                </div>
+                <div class="flex items-center justify-between text-caption-apple px-2 py-1.5 text-ink-muted-80">
+                  <span>Wellness</span>
+                  <span class="text-[11px] text-ink-muted-48">1</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Tasks list mockup -->
+            <div class="md:col-span-2 space-y-2.5">
+              <div class="border border-hairline rounded-sm p-3.5 flex items-center justify-between hover:border-[#bbb] transition-all">
+                <div class="flex items-center space-x-3">
+                  <div class="h-5 w-5 rounded-full border-2 border-primary bg-primary text-white flex items-center justify-center">
+                    <svg class="h-3 w-3 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M0 11l2-2 5 5L18 3l2 2L7 18z"/></svg>
+                  </div>
+                  <span class="text-[14px] text-ink-muted-48 line-through">Review web-design-guidelines checklist</span>
+                </div>
+                <span class="text-[11px] text-ink-muted-48 bg-canvas-parchment border border-hairline rounded-pill px-2 py-0.5">Work</span>
+              </div>
+              
+              <div class="border border-hairline rounded-sm p-3.5 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <div class="h-5 w-5 rounded-full border-2 border-[#ccc]"></div>
+                  <span class="text-[14px] text-ink">Publish new task dashboard features</span>
+                </div>
+                <span class="text-[11px] text-ink-muted-80 bg-canvas-parchment border border-hairline rounded-pill px-2 py-0.5 font-semibold text-[#ff453a] flex items-center space-x-1">
+                  <span class="h-1 w-1 rounded-full bg-[#ff453a]"></span>
+                  <span>High</span>
+                </span>
+              </div>
+
+              <div class="border border-hairline rounded-sm p-3.5 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <div class="h-5 w-5 rounded-full border-2 border-[#ccc]"></div>
+                  <span class="text-[14px] text-ink">Daily exercise run (20 min)</span>
+                </div>
+                <span class="text-[11px] text-ink-muted-48 bg-canvas-parchment border border-hairline rounded-pill px-2 py-0.5">Wellness</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Workspace (Parchment canvas) -->
+  <TaskDashboard />
+
+  <!-- Section 3: Feature Highlights Tile (Dark full-bleed) -->
+  <section id="features" class="bg-surface-tile-1 text-on-dark py-24 select-none">
+    <div class="mx-auto max-w-[1024px] px-6 md:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="text-[11px] text-primary-on-dark uppercase tracking-wider font-semibold">Under the hood</span>
+          <h2 class="text-display-lg text-white font-semibold tracking-[-0.02em] mt-3">Built for speed.<br />Designed for focus.</h2>
+          <p class="text-[17px] text-[#cccccc] leading-relaxed mt-5 max-w-md">
+            Our framework matches Astro’s content loading speeds with the atomic control of Tailwind CSS v4. No bulky JS configurations or setup latency.
+          </p>
+          <div class="mt-8">
+            <a href="#dashboard" class="text-primary-on-dark text-body-apple font-semibold hover:underline inline-flex items-center">
+              Configure your workspace
+              <svg class="h-3.5 w-3.5 ml-1.5 fill-none stroke-current stroke-2" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="border border-[#444446] rounded-lg p-6 bg-surface-tile-2 hover:border-[#666] transition-colors">
+            <h3 class="text-body-strong-apple text-white font-semibold">Local Sync</h3>
+            <p class="text-caption-apple text-[#aaa] mt-2 leading-relaxed">Persists automatically to localStorage. Works entirely offline.</p>
+          </div>
+          
+          <div class="border border-[#444446] rounded-lg p-6 bg-surface-tile-2 hover:border-[#666] transition-colors">
+            <h3 class="text-body-strong-apple text-white font-semibold">Focus Modes</h3>
+            <p class="text-caption-apple text-[#aaa] mt-2 leading-relaxed">Filter tasks in real-time by category and priority levels.</p>
+          </div>
+          
+          <div class="border border-[#444446] rounded-lg p-6 bg-surface-tile-2 hover:border-[#666] transition-colors">
+            <h3 class="text-body-strong-apple text-white font-semibold">Responsive</h3>
+            <p class="text-caption-apple text-[#aaa] mt-2 leading-relaxed">Full-screen desktop design that breaks down to a phone layout.</p>
+          </div>
+          
+          <div class="border border-[#444446] rounded-lg p-6 bg-surface-tile-2 hover:border-[#666] transition-colors">
+            <h3 class="text-body-strong-apple text-white font-semibold">Zero Bloat</h3>
+            <p class="text-caption-apple text-[#aaa] mt-2 leading-relaxed">No tracking script files. Safe, secure, and clean.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Footer (Parchment detailed index) -->
+  <footer class="bg-canvas-parchment text-ink-muted-80 py-16 md:py-24 border-t border-hairline select-none">
+    <div class="mx-auto max-w-[1024px] px-6 md:px-8">
+      
+      <!-- Footer Columns -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-left">
+        <div>
+          <h4 class="text-caption-strong-apple text-ink font-semibold tracking-[-0.224px]">Product</h4>
+          <ul class="mt-4 space-y-3.5 text-fine-print text-ink-muted-80 leading-normal">
+            <li><a href="#" class="hover:text-ink hover:underline">Features Overview</a></li>
+            <li><a href="#" class="hover:text-ink hover:underline">Task Templates</a></li>
+            <li><a href="#" class="hover:text-ink hover:underline">Integration Scripts</a></li>
+            <li><a href="#" class="hover:text-ink hover:underline">Releases</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-caption-strong-apple text-ink font-semibold tracking-[-0.224px]">Technology</h4>
+          <ul class="mt-4 space-y-3.5 text-fine-print text-ink-muted-80 leading-normal">
+            <li><a href="https://astro.build" target="_blank" class="hover:text-ink hover:underline">Astro SSR</a></li>
+            <li><a href="https://tailwindcss.com" target="_blank" class="hover:text-ink hover:underline">Tailwind CSS v4</a></li>
+            <li><a href="https://fonts.google.com" target="_blank" class="hover:text-ink hover:underline">Google Fonts</a></li>
+            <li><a href="#" class="hover:text-ink hover:underline">Vite Integration</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-caption-strong-apple text-ink font-semibold tracking-[-0.224px]">Resources</h4>
+          <ul class="mt-4 space-y-3.5 text-fine-print text-ink-muted-80 leading-normal">
+            <li><a href="#" class="hover:text-ink hover:underline">Support Desk</a></li>
+            <li><a href="#" class="hover:text-ink hover:underline">Aesthetic Guidelines</a></li>
+            <li><a href="#" class="hover:text-ink hover:underline">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-ink hover:underline">Accessibility Statement</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-caption-strong-apple text-ink font-semibold tracking-[-0.224px]">TaskFlow Account</h4>
+          <ul class="mt-4 space-y-3.5 text-fine-print text-ink-muted-80 leading-normal">
+            <li><a href="#" class="hover:text-ink hover:underline">Manage Account</a></li>
+            <li><a href="#" class="hover:text-ink hover:underline">Local Sync Settings</a></li>
+            <li><a href="#" class="hover:text-ink hover:underline">Developer Console</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Legal & Copyright -->
+      <div class="mt-16 border-t border-hairline pt-8 text-fine-print text-ink-muted-48 leading-relaxed">
+        <p>
+          Copyright &copy; 2026 TaskFlow Inc. All rights reserved. Built in strict accordance with the Apple-design-analysis specs in <code class="bg-[#e9e9eb] px-1 py-0.5 rounded text-[10px]">DESIGN.md</code>.
+        </p>
+        <p class="mt-3">
+          Fallback typography rendered using Google Fonts Inter. Offline data tracking functions via localized Browser LocalStorage protocols.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+</Layout>
