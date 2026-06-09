@@ -1,0 +1,84 @@
+{
+  "users": {
+    "mock-steve": {
+      "id": "mock-steve",
+      "email": "steve@apple.com",
+      "name": "Steve Jobs",
+      "picture": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
+    }
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Review design specs for TaskFlow Pro layout",
+      "category": "work",
+      "priority": "high",
+      "completed": false,
+      "userId": "system-default"
+    },
+    {
+      "id": "2",
+      "title": "Buy premium coffee beans",
+      "category": "personal",
+      "priority": "low",
+      "completed": false,
+      "userId": "system-default"
+    },
+    {
+      "id": "3",
+      "title": "Complete a 40-minute cardio run",
+      "category": "wellness",
+      "priority": "medium",
+      "completed": true,
+      "userId": "system-default"
+    },
+    {
+      "id": "4",
+      "title": "Audit UI styling against Apple DESIGN.md guidelines",
+      "category": "work",
+      "priority": "high",
+      "completed": false,
+      "userId": "system-default"
+    },
+    {
+      "id": "1",
+      "userId": "mock-steve",
+      "title": "Review design specs for TaskFlow Pro layout",
+      "category": "work",
+      "priority": "high",
+      "completed": false
+    },
+    {
+      "id": "2",
+      "userId": "mock-steve",
+      "title": "Buy premium coffee beans",
+      "category": "personal",
+      "priority": "low",
+      "completed": false
+    },
+    {
+      "id": "3",
+      "userId": "mock-steve",
+      "title": "Complete a 40-minute cardio run",
+      "category": "wellness",
+      "priority": "medium",
+      "completed": true
+    },
+    {
+      "id": "4",
+      "userId": "mock-steve",
+      "title": "Audit UI styling against Apple DESIGN.md guidelines",
+      "category": "work",
+      "priority": "high",
+      "completed": false
+    },
+    {
+      "id": "1781011764408",
+      "userId": "mock-steve",
+      "title": "Design Steve Jobs Tribute",
+      "category": "work",
+      "priority": "medium",
+      "completed": true
+    }
+  ]
+}

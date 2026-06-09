@@ -1,5 +1,5 @@
 ---
-import CategoryCard from './CategoryCard.astro';
+import CategoryCard from "./CategoryCard.astro";
 
 // SVGs for category cards
 const inboxSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" /></svg>`;
@@ -8,151 +8,451 @@ const personalSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 
 const wellnessSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>`;
 ---
 
-<div id="dashboard" class="w-full bg-canvas-parchment py-16 md:py-24">
+<div
+  id="dashboard"
+  class="w-full bg-canvas-parchment py-16 md:py-24 select-none scroll-mt-12"
+>
   <div class="mx-auto max-w-[1024px] px-6 md:px-8">
-    
-    <!-- Section Header -->
-    <div class="text-center sm:text-left">
-      <h2 class="text-display-lg text-ink font-semibold tracking-[-0.02em]">Organize by category.</h2>
-      <p class="text-lead text-ink-muted-48 mt-2 tracking-[-0.224px]">Folders designed to segment work and life.</p>
-    </div>
+    <!-- Auth Gate Screen (Logged Out) -->
+    <div
+      id="auth-gate-container"
+      class="w-full py-24 bg-canvas border border-hairline rounded-lg text-center flex flex-col items-center justify-center min-h-[400px]"
+    >
+      <div class="max-w-md px-6">
+        <div
+          class="h-12 w-12 rounded-full bg-canvas-parchment flex items-center justify-center mx-auto mb-6"
+        >
+          <svg
+            class="h-6 w-6 text-primary"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+            ></path>
+          </svg>
+        </div>
+        <h3
+          class="text-display-md font-semibold tracking-[-0.02em] text-ink leading-tight"
+        >
+          Sign in to your checklist.
+        </h3>
+        <p class="text-body text-ink-muted-48 mt-3 mb-8">
+          TaskFlow Pro protects your tasks. Connect with Google to load your
+          personal work, wellness, and life segments.
+        </p>
 
-    <!-- Category Grid -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 mt-10">
-      <CategoryCard id="all" name="All Tasks" countId="count-all" colorClass="bg-ink" iconSvg={inboxSvg} />
-      <CategoryCard id="work" name="Work" countId="count-work" colorClass="bg-primary" iconSvg={workSvg} />
-      <CategoryCard id="personal" name="Personal" countId="count-personal" colorClass="bg-[#f56300]" iconSvg={personalSvg} />
-      <CategoryCard id="wellness" name="Wellness" countId="count-wellness" colorClass="bg-[#34c759]" iconSvg={wellnessSvg} />
-    </div>
+        <!-- Google Sign-In Container (for real integration) -->
+        <div
+          id="google-signin-btn-container"
+          class="flex justify-center mb-4 min-h-[44px]"
+        >
+        </div>
 
-    <!-- Controls Row (Search & Filter Option Chips) -->
-    <div class="mt-16 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-hairline pb-8">
-      
-      <!-- Filter Chips -->
-      <div class="flex flex-wrap items-center gap-2" id="status-filters">
-        <button data-filter="all" class="status-chip active px-4 py-2 text-caption-apple font-normal rounded-pill bg-canvas border border-hairline cursor-pointer transition-colors select-none">
-          All
-        </button>
-        <button data-filter="active" class="status-chip px-4 py-2 text-caption-apple font-normal rounded-pill bg-canvas border border-hairline cursor-pointer transition-colors select-none">
-          Active
-        </button>
-        <button data-filter="completed" class="status-chip px-4 py-2 text-caption-apple font-normal rounded-pill bg-canvas border border-hairline cursor-pointer transition-colors select-none">
-          Completed
-        </button>
-        <button data-filter="high" class="status-chip px-4 py-2 text-caption-apple font-normal rounded-pill bg-canvas border border-hairline cursor-pointer transition-colors select-none flex items-center space-x-[6px]">
-          <span class="inline-block h-2 w-2 rounded-full bg-[#ff453a]"></span>
-          <span>High Priority</span>
+        <!-- Mock Sign-in CTA (only visible in mock mode) -->
+        <button
+          id="mock-signin-trigger-btn"
+          class="hidden mx-auto bg-primary text-white text-[15px] font-normal px-6 py-3 rounded-pill hover:bg-primary-focus active:scale-95 transition-all duration-150 select-none cursor-pointer flex items-center space-x-2"
+        >
+          <svg
+            class="h-4 w-4 fill-current"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+              fill="#4285F4"></path>
+            <path
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              fill="#34A853"></path>
+            <path
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+              fill="#FBBC05"></path>
+            <path
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+              fill="#EA4335"></path>
+          </svg>
+          <span>Sign in with Google</span>
         </button>
       </div>
+    </div>
 
-      <!-- Search Input -->
-      <div class="relative w-full md:w-72">
-        <span class="absolute inset-y-0 left-4 flex items-center text-ink-muted-48">
-          <svg class="h-[18px] w-[18px] stroke-current fill-none stroke-2" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </span>
-        <input 
-          type="text" 
-          id="search-input-field"
-          aria-label="Search tasks"
-          placeholder="Search tasks, e.g. review design specs…" 
-           autocomplete="off"
-          class="w-full bg-canvas text-ink text-body-apple rounded-pill border border-hairline pl-11 pr-5 py-[14px] h-11 focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none transition-colors tracking-[-0.374px]"
+    <!-- Authenticated Dashboard (Hidden by default) -->
+    <div id="authenticated-dashboard" class="hidden animate-fade-in">
+      <!-- Section Header -->
+      <div class="text-center sm:text-left">
+        <h2 class="text-display-lg text-ink font-semibold tracking-[-0.02em]">
+          Organize by category.
+        </h2>
+        <p class="text-lead text-ink-muted-48 mt-2 tracking-[-0.224px]">
+          Folders designed to segment work and life.
+        </p>
+      </div>
+
+      <!-- Category Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 mt-10">
+        <CategoryCard
+          id="all"
+          name="All Tasks"
+          countId="count-all"
+          colorClass="bg-ink"
+          iconSvg={inboxSvg}
+        />
+        <CategoryCard
+          id="work"
+          name="Work"
+          countId="count-work"
+          colorClass="bg-primary"
+          iconSvg={workSvg}
+        />
+        <CategoryCard
+          id="personal"
+          name="Personal"
+          countId="count-personal"
+          colorClass="bg-[#f56300]"
+          iconSvg={personalSvg}
+        />
+        <CategoryCard
+          id="wellness"
+          name="Wellness"
+          countId="count-wellness"
+          colorClass="bg-[#34c759]"
+          iconSvg={wellnessSvg}
         />
       </div>
-    </div>
 
-    <!-- Main Workspace (Form and List side-by-side or stacked) -->
-    <div class="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-      
-      <!-- Left: Create Task Form (1/3 size card) -->
-      <div class="bg-canvas border border-hairline rounded-lg p-6 lg:sticky lg:top-32">
-        <h3 class="text-body-strong-apple text-ink font-semibold tracking-[-0.374px]">Create a new task</h3>
-        <p class="text-caption-apple text-ink-muted-48 mt-1">Add to your active checklist.</p>
-        
-        <form id="create-task-form" class="mt-6 space-y-5">
-          <div>
-            <label for="task-input-field" class="text-caption-strong-apple text-ink block mb-2">Task Title</label>
-            <input 
-              type="text" 
-              id="task-input-field" 
-              required
-              placeholder="e.g. Prep product slides"
-               name="task-title"
-               autocomplete="off"
-              class="w-full bg-canvas text-ink text-body-apple rounded-sm border border-hairline px-4 py-[14px] focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none transition-colors tracking-[-0.374px]"
-            />
-          </div>
-
-          <div>
-            <label class="text-caption-strong-apple text-ink block mb-2">Category</label>
-            <div class="grid grid-cols-3 gap-2" id="form-category-select">
-               <button type="button" data-value="work" class="category-select-btn active border border-hairline py-2 px-3 text-[13px] font-normal text-center rounded-sm transition-colors bg-canvas hover:bg-canvas-parchment select-none cursor-pointer">Work</button>
-               <button type="button" data-value="personal" class="category-select-btn border border-hairline py-2 px-3 text-[13px] font-normal text-center rounded-sm transition-colors bg-canvas hover:bg-canvas-parchment select-none cursor-pointer">Personal</button>
-               <button type="button" data-value="wellness" class="category-select-btn border border-hairline py-2 px-3 text-[13px] font-normal text-center rounded-sm transition-colors bg-canvas hover:bg-canvas-parchment select-none cursor-pointer">Wellness</button>
-            </div>
-          </div>
-
-          <div>
-            <label class="text-caption-strong-apple text-ink block mb-2">Priority</label>
-            <div class="grid grid-cols-3 gap-2" id="form-priority-select">
-               <button type="button" data-value="low" class="priority-select-btn border border-hairline py-2 px-3 text-[13px] font-normal text-center rounded-sm transition-colors bg-canvas hover:bg-canvas-parchment select-none cursor-pointer">Low</button>
-               <button type="button" data-value="medium" class="priority-select-btn active border border-hairline py-2 px-3 text-[13px] font-normal text-center rounded-sm transition-colors bg-canvas hover:bg-canvas-parchment select-none cursor-pointer">Medium</button>
-               <button type="button" data-value="high" class="priority-select-btn border border-hairline py-2 px-3 text-[13px] font-normal text-center rounded-sm transition-colors bg-canvas hover:bg-canvas-parchment select-none cursor-pointer">High</button>
-            </div>
-          </div>
-
-          <button 
-            type="submit" 
-            class="w-full bg-primary text-white text-body-apple font-normal py-[14px] rounded-pill hover:bg-primary-focus active:scale-95 transition-colors duration-150 cursor-pointer text-center select-none"
+      <!-- Controls Row (Search & Filter Option Chips) -->
+      <div
+        class="mt-16 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-hairline pb-8"
+      >
+        <!-- Filter Chips -->
+        <div class="flex flex-wrap items-center gap-2" id="status-filters">
+          <button
+            data-filter="all"
+            class="status-chip active px-4 py-2 text-caption-apple font-normal rounded-pill bg-canvas border border-hairline cursor-pointer transition-colors select-none"
           >
-            Add Task
+            All
           </button>
-        </form>
-      </div>
+          <button
+            data-filter="active"
+            class="status-chip px-4 py-2 text-caption-apple font-normal rounded-pill bg-canvas border border-hairline cursor-pointer transition-colors select-none"
+          >
+            Active
+          </button>
+          <button
+            data-filter="completed"
+            class="status-chip px-4 py-2 text-caption-apple font-normal rounded-pill bg-canvas border border-hairline cursor-pointer transition-colors select-none"
+          >
+            Completed
+          </button>
+          <button
+            data-filter="high"
+            class="status-chip px-4 py-2 text-caption-apple font-normal rounded-pill bg-canvas border border-hairline cursor-pointer transition-colors select-none flex items-center space-x-[6px]"
+          >
+            <span class="inline-block h-2 w-2 rounded-full bg-[#ff453a]"></span>
+            <span>High Priority</span>
+          </button>
+        </div>
 
-      <!-- Right: Task List view (2/3 size cards list) -->
-      <div class="lg:col-span-2 space-y-3" id="task-list-container">
-        <!-- Dynamic Tasks inserted here -->
-        <div id="no-tasks-state" class="hidden text-center py-16 bg-canvas border border-hairline rounded-lg">
-          <svg class="h-10 w-10 text-ink-muted-48 mx-auto fill-none stroke-current stroke-1" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
-          <p class="text-body-apple text-ink-muted-80 font-normal mt-4 tracking-[-0.374px]">All caught up.</p>
-          <p class="text-caption-apple text-ink-muted-48 mt-1 tracking-[-0.224px]">No tasks match your active filters.</p>
+        <!-- Search Input -->
+        <div class="relative w-full md:w-72">
+          <span
+            class="absolute inset-y-0 left-4 flex items-center text-ink-muted-48"
+          >
+            <svg
+              class="h-[18px] w-[18px] stroke-current fill-none stroke-2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="search-input-field"
+            aria-label="Search tasks"
+            placeholder="Search tasks, e.g. review design specs…"
+            autocomplete="off"
+            class="w-full bg-canvas text-ink text-body-apple rounded-pill border border-hairline pl-11 pr-5 py-[14px] h-11 focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none transition-colors tracking-[-0.374px]"
+          />
         </div>
       </div>
-      
+
+      <!-- Main Workspace (Form and List side-by-side or stacked) -->
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <!-- Left: Create Task Form (1/3 size card) -->
+        <div
+          class="bg-canvas border border-hairline rounded-lg p-6 lg:sticky lg:top-32"
+        >
+          <h3
+            class="text-body-strong-apple text-ink font-semibold tracking-[-0.374px]"
+          >
+            Create a new task
+          </h3>
+          <p class="text-caption-apple text-ink-muted-48 mt-1">
+            Add to your active checklist.
+          </p>
+
+          <form id="create-task-form" class="mt-6 space-y-5">
+            <div>
+              <label
+                for="task-input-field"
+                class="text-caption-strong-apple text-ink block mb-2"
+                >Task Title</label
+              >
+              <input
+                type="text"
+                id="task-input-field"
+                required
+                placeholder="e.g. Prep product slides"
+                name="task-title"
+                autocomplete="off"
+                class="w-full bg-canvas text-ink text-body-apple rounded-sm border border-hairline px-4 py-[14px] focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none transition-colors tracking-[-0.374px]"
+              />
+            </div>
+
+            <div>
+              <label class="text-caption-strong-apple text-ink block mb-2"
+                >Category</label
+              >
+              <div class="grid grid-cols-3 gap-2" id="form-category-select">
+                <button
+                  type="button"
+                  data-value="work"
+                  class="category-select-btn active border border-hairline py-2 px-3 text-[13px] font-normal text-center rounded-sm transition-colors bg-canvas hover:bg-canvas-parchment select-none cursor-pointer"
+                  >Work</button
+                >
+                <button
+                  type="button"
+                  data-value="personal"
+                  class="category-select-btn border border-hairline py-2 px-3 text-[13px] font-normal text-center rounded-sm transition-colors bg-canvas hover:bg-canvas-parchment select-none cursor-pointer"
+                  >Personal</button
+                >
+                <button
+                  type="button"
+                  data-value="wellness"
+                  class="category-select-btn border border-hairline py-2 px-3 text-[13px] font-normal text-center rounded-sm transition-colors bg-canvas hover:bg-canvas-parchment select-none cursor-pointer"
+                  >Wellness</button
+                >
+              </div>
+            </div>
+
+            <div>
+              <label class="text-caption-strong-apple text-ink block mb-2"
+                >Priority</label
+              >
+              <div class="grid grid-cols-3 gap-2" id="form-priority-select">
+                <button
+                  type="button"
+                  data-value="low"
+                  class="priority-select-btn border border-hairline py-2 px-3 text-[13px] font-normal text-center rounded-sm transition-colors bg-canvas hover:bg-canvas-parchment select-none cursor-pointer"
+                  >Low</button
+                >
+                <button
+                  type="button"
+                  data-value="medium"
+                  class="priority-select-btn active border border-hairline py-2 px-3 text-[13px] font-normal text-center rounded-sm transition-colors bg-canvas hover:bg-canvas-parchment select-none cursor-pointer"
+                  >Medium</button
+                >
+                <button
+                  type="button"
+                  data-value="high"
+                  class="priority-select-btn border border-hairline py-2 px-3 text-[13px] font-normal text-center rounded-sm transition-colors bg-canvas hover:bg-canvas-parchment select-none cursor-pointer"
+                  >High</button
+                >
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-primary text-white text-body-apple font-normal py-[14px] rounded-pill hover:bg-primary-focus active:scale-95 transition-colors duration-150 cursor-pointer text-center select-none"
+            >
+              Add Task
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Task List view (2/3 size cards list) -->
+        <div class="lg:col-span-2 space-y-3" id="task-list-container">
+          <!-- Dynamic Tasks inserted here -->
+          <div
+            id="no-tasks-state"
+            class="hidden text-center py-16 bg-canvas border border-hairline rounded-lg"
+          >
+            <svg
+              class="h-10 w-10 text-ink-muted-48 mx-auto fill-none stroke-current stroke-1"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <p
+              class="text-body-apple text-ink-muted-80 font-normal mt-4 tracking-[-0.374px]"
+            >
+              All caught up.
+            </p>
+            <p
+              class="text-caption-apple text-ink-muted-48 mt-1 tracking-[-0.224px]"
+            >
+              No tasks match your active filters.
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
 <!-- Floating Bottom Sticky Bar -->
-<div id="sticky-bar" class="fixed bottom-0 inset-x-0 z-40 bg-canvas-parchment/80 border-t border-[rgba(0,0,0,0.08)] backdrop-blur-md h-16 py-3 transform translate-y-full transition-transform duration-300 select-none">
-  <div class="mx-auto max-w-[1024px] h-full flex items-center justify-between px-6 md:px-8">
-    <div class="flex items-center space-x-3 text-caption-apple text-ink font-normal">
-      <div class="h-[8px] w-32 bg-divider-soft border border-hairline rounded-full overflow-hidden hidden sm:block">
-        <div id="sticky-progress-fill" class="h-full bg-primary transition-[width] duration-300" style="width: 0%"></div>
+<div
+  id="sticky-bar"
+  class="fixed bottom-0 inset-x-0 z-40 bg-canvas-parchment/80 border-t border-[rgba(0,0,0,0.08)] backdrop-blur-md h-16 py-3 transform translate-y-full transition-transform duration-300 select-none"
+>
+  <div
+    class="mx-auto max-w-[1024px] h-full flex items-center justify-between px-6 md:px-8"
+  >
+    <div
+      class="flex items-center space-x-3 text-caption-apple text-ink font-normal"
+    >
+      <div
+        class="h-[8px] w-32 bg-divider-soft border border-hairline rounded-full overflow-hidden hidden sm:block"
+      >
+        <div
+          id="sticky-progress-fill"
+          class="h-full bg-primary transition-[width] duration-300"
+          style="width: 0%"
+        >
+        </div>
       </div>
-      <span class="tracking-[-0.224px]" id="sticky-completion-text">0 of 0 tasks completed (0%)</span>
+      <span class="tracking-[-0.224px]" id="sticky-completion-text"
+        >0 of 0 tasks completed (0%)</span
+      >
     </div>
-    
+
     <div class="flex items-center space-x-3">
-      <button 
-        id="sticky-clear-btn" 
+      <button
+        id="sticky-clear-btn"
         class="border border-primary text-primary bg-transparent text-caption-apple font-normal px-4 py-[6px] rounded-pill active:scale-95 transition-colors duration-150 select-none cursor-pointer"
       >
         Clear Completed
       </button>
-      <button 
-        id="sticky-scroll-top-btn" 
+      <button
+        id="sticky-scroll-top-btn"
         class="bg-ink text-white text-caption-apple font-normal px-4 py-[6px] rounded-pill hover:opacity-90 active:scale-95 transition-opacity duration-150 select-none cursor-pointer"
       >
         Create Task
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Mock Account Chooser Modal (Aesthetic overlay) -->
+<div
+  id="mock-auth-modal"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-surface-black/60 backdrop-blur-sm hidden select-none"
+>
+  <div
+    class="bg-canvas border border-hairline rounded-lg max-w-sm w-full p-6 mx-4 relative text-left"
+  >
+    <button
+      id="close-mock-modal-btn"
+      class="absolute top-4 right-4 text-ink-muted-48 hover:text-ink cursor-pointer h-8 w-8 flex items-center justify-center rounded-full bg-canvas-parchment"
+      aria-label="Close"
+    >
+      <svg
+        class="h-4 w-4 stroke-current fill-none stroke-2"
+        viewBox="0 0 24 24"
+      >
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="text-center pb-4 mb-4 border-b border-hairline">
+      <svg class="h-8 w-8 fill-current mx-auto mb-2" viewBox="0 0 24 24">
+        <path
+          d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+          fill="#4285F4"></path>
+        <path
+          d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+          fill="#34A853"></path>
+        <path
+          d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+          fill="#FBBC05"></path>
+        <path
+          d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+          fill="#EA4335"></path>
+      </svg>
+      <h4 class="text-[17px] font-semibold text-ink">
+        Sign in with Google (Demo Mode)
+      </h4>
+      <p class="text-caption text-ink-muted-48 mt-1">
+        Select a mock account to test multi-user state:
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      <button
+        class="mock-login-btn w-full flex items-center space-x-3 p-3 rounded-md border border-hairline hover:border-[#bbb] hover:bg-canvas-parchment/30 transition-all cursor-pointer text-left select-none"
+        data-user="mock-steve"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
+          alt=""
+          class="h-9 w-9 rounded-full object-cover border border-hairline"
+        />
+        <div>
+          <span class="text-[14px] font-semibold text-ink block"
+            >Steve Jobs</span
+          >
+          <span class="text-caption text-ink-muted-48 block"
+            >steve@apple.com</span
+          >
+        </div>
+      </button>
+
+      <button
+        class="mock-login-btn w-full flex items-center space-x-3 p-3 rounded-md border border-hairline hover:border-[#bbb] hover:bg-canvas-parchment/30 transition-all cursor-pointer text-left select-none"
+        data-user="mock-woz"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
+          alt=""
+          class="h-9 w-9 rounded-full object-cover border border-hairline"
+        />
+        <div>
+          <span class="text-[14px] font-semibold text-ink block"
+            >Steve Wozniak</span
+          >
+          <span class="text-caption text-ink-muted-48 block">woz@apple.com</span
+          >
+        </div>
+      </button>
+
+      <button
+        class="mock-login-btn w-full flex items-center space-x-3 p-3 rounded-md border border-hairline hover:border-[#bbb] hover:bg-canvas-parchment/30 transition-all cursor-pointer text-left select-none"
+        data-user="mock-federighi"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150"
+          alt=""
+          class="h-9 w-9 rounded-full object-cover border border-hairline"
+        />
+        <div>
+          <span class="text-[14px] font-semibold text-ink block"
+            >Craig Federighi</span
+          >
+          <span class="text-caption text-ink-muted-48 block"
+            >hairforceone@apple.com</span
+          >
+        </div>
       </button>
     </div>
   </div>
@@ -167,7 +467,7 @@ const wellnessSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 
     color: var(--color-primary);
     font-weight: 600;
   }
-  
+
   .status-chip.active {
     border-color: var(--color-primary-focus);
     background-color: var(--color-canvas);
@@ -179,104 +479,116 @@ const wellnessSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 
 <script>
   interface Task {
     id: string;
+    userId: string;
     title: string;
     category: string;
-    priority: 'low' | 'medium' | 'high';
+    priority: "low" | "medium" | "high";
     completed: boolean;
   }
 
-  // Initial Seed Data
-  const defaultTasks: Task[] = [
-    { id: '1', title: 'Review design specs for TaskFlow Pro layout', category: 'work', priority: 'high', completed: false },
-    { id: '2', title: 'Buy premium coffee beans', category: 'personal', priority: 'low', completed: false },
-    { id: '3', title: 'Complete a 40-minute cardio run', category: 'wellness', priority: 'medium', completed: true },
-    { id: '4', title: 'Audit UI styling against Apple DESIGN.md guidelines', category: 'work', priority: 'high', completed: false }
-  ];
-
   let tasks: Task[] = [];
-  let currentCategoryFilter = 'all';
-  let currentStatusFilter = 'all';
-  let currentSearchQuery = '';
+  let currentCategoryFilter = "all";
+  let currentStatusFilter = "all";
+  let currentSearchQuery = "";
 
   // Form State Selection values
-  let selectedFormCategory = 'work';
-  let selectedFormPriority = 'medium';
+  let selectedFormCategory = "work";
+  let selectedFormPriority = "medium";
 
-  // Load from LocalStorage
-  function loadTasks() {
-    const saved = localStorage.getItem('taskflow_tasks');
-    if (saved) {
-      try {
-        tasks = JSON.parse(saved);
-      } catch (e) {
-        tasks = [...defaultTasks];
+  // Load tasks from backend API
+  async function loadTasks() {
+    try {
+      const response = await fetch("/api/tasks");
+      if (response.ok) {
+        tasks = await response.json();
+      } else {
+        throw new Error("Failed to load tasks from server");
       }
-    } else {
-      tasks = [...defaultTasks];
-      saveTasks();
+    } catch (e) {
+      console.error("Error loading tasks:", e);
     }
   }
 
-  // Save to LocalStorage
-  function saveTasks() {
-    localStorage.setItem('taskflow_tasks', JSON.stringify(tasks));
-  }
-
   // DOM Elements
-  const taskListContainer = document.getElementById('task-list-container')!;
-  const noTasksState = document.getElementById('no-tasks-state')!;
-  
+  const taskListContainer = document.getElementById("task-list-container")!;
+  const noTasksState = document.getElementById("no-tasks-state")!;
+
   // Stats Counters
-  const countAllEl = document.getElementById('count-all')!;
-  const countWorkEl = document.getElementById('count-work')!;
-  const countPersonalEl = document.getElementById('count-personal')!;
-  const countWellnessEl = document.getElementById('count-wellness')!;
-  
+  const countAllEl = document.getElementById("count-all")!;
+  const countWorkEl = document.getElementById("count-work")!;
+  const countPersonalEl = document.getElementById("count-personal")!;
+  const countWellnessEl = document.getElementById("count-wellness")!;
+
   // Subnav stats
-  const subnavStatsCompleted = document.getElementById('subnav-stats-completed')!;
-  const subnavStatsTotal = document.getElementById('subnav-stats-total')!;
-  
+  const subnavStatsCompleted = document.getElementById(
+    "subnav-stats-completed",
+  )!;
+  const subnavStatsTotal = document.getElementById("subnav-stats-total")!;
+
   // Globalnav badge
-  const navTodoBadge = document.getElementById('nav-todo-badge')!;
+  const navTodoBadge = document.getElementById("nav-todo-badge")!;
 
   // Sticky Bar Elements
-  const stickyBar = document.getElementById('sticky-bar')!;
-  const stickyProgressFill = document.getElementById('sticky-progress-fill') as HTMLDivElement;
-  const stickyCompletionText = document.getElementById('sticky-completion-text')!;
-  const stickyClearBtn = document.getElementById('sticky-clear-btn')!;
-  const stickyScrollTopBtn = document.getElementById('sticky-scroll-top-btn')!;
+  const stickyBar = document.getElementById("sticky-bar")!;
+  const stickyProgressFill = document.getElementById(
+    "sticky-progress-fill",
+  ) as HTMLDivElement;
+  const stickyCompletionText = document.getElementById(
+    "sticky-completion-text",
+  )!;
+  const stickyClearBtn = document.getElementById("sticky-clear-btn")!;
+  const stickyScrollTopBtn = document.getElementById("sticky-scroll-top-btn")!;
+
+  // Auth Layout Elements
+  const authGateContainer = document.getElementById("auth-gate-container")!;
+  const authenticatedDashboard = document.getElementById(
+    "authenticated-dashboard",
+  )!;
+  const mockAuthModal = document.getElementById("mock-auth-modal")!;
+  const closeMockModalBtn = document.getElementById("close-mock-modal-btn")!;
+  const mockSigninTriggerBtn = document.getElementById(
+    "mock-signin-trigger-btn",
+  )!;
 
   // Render Page
   function updateStats() {
-    const activeTasks = tasks.filter(t => !t.completed);
-    
+    const activeTasks = tasks.filter((t) => !t.completed);
+
     // Update category card badge numbers (only active/uncompleted tasks)
     countAllEl.textContent = activeTasks.length.toString();
-    countWorkEl.textContent = activeTasks.filter(t => t.category === 'work').length.toString();
-    countPersonalEl.textContent = activeTasks.filter(t => t.category === 'personal').length.toString();
-    countWellnessEl.textContent = activeTasks.filter(t => t.category === 'wellness').length.toString();
+    countWorkEl.textContent = activeTasks
+      .filter((t) => t.category === "work")
+      .length.toString();
+    countPersonalEl.textContent = activeTasks
+      .filter((t) => t.category === "personal")
+      .length.toString();
+    countWellnessEl.textContent = activeTasks
+      .filter((t) => t.category === "wellness")
+      .length.toString();
 
     // Update subnav counters
     const totalCount = tasks.length;
-    const completedCount = tasks.filter(t => t.completed).length;
-    
-    if (subnavStatsCompleted) subnavStatsCompleted.textContent = completedCount.toString();
+    const completedCount = tasks.filter((t) => t.completed).length;
+
+    if (subnavStatsCompleted)
+      subnavStatsCompleted.textContent = completedCount.toString();
     if (subnavStatsTotal) subnavStatsTotal.textContent = totalCount.toString();
-    
+
     // GlobalNav badge (number of uncompleted tasks)
     if (navTodoBadge) {
       if (activeTasks.length > 0) {
         navTodoBadge.textContent = activeTasks.length.toString();
-        navTodoBadge.classList.remove('hidden');
-        navTodoBadge.classList.add('flex');
+        navTodoBadge.classList.remove("hidden");
+        navTodoBadge.classList.add("flex");
       } else {
-        navTodoBadge.classList.add('hidden');
-        navTodoBadge.classList.remove('flex');
+        navTodoBadge.classList.add("hidden");
+        navTodoBadge.classList.remove("flex");
       }
     }
 
     // Sticky Bar Progress
-    const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+    const progressPercent =
+      totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
     if (stickyProgressFill) {
       stickyProgressFill.style.width = `${progressPercent}%`;
     }
@@ -287,29 +599,29 @@ const wellnessSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 
 
   // Create Task element HTML string
   function createTaskElement(task: Task): HTMLDivElement {
-    const el = document.createElement('div');
+    const el = document.createElement("div");
     el.id = `task-card-${task.id}`;
-    
+
     // Apple buy page configurator chip border transition
     // Uncompleted = border-hairline, completed = soft muted opacity with line-through
-    el.className = `task-item bg-canvas border ${task.completed ? 'opacity-60 border-hairline' : 'border-hairline'} rounded-md p-4 select-none flex items-center justify-between transition-colors duration-200 hover:border-[#aaa]`;
-    
+    el.className = `task-item bg-canvas border ${task.completed ? "opacity-60 border-hairline" : "border-hairline"} rounded-md p-4 select-none flex items-center justify-between transition-colors duration-200 hover:border-[#aaa]`;
+
     if (task.completed) {
-      el.classList.add('bg-canvas-parchment/30');
+      el.classList.add("bg-canvas-parchment/30");
     }
 
     // Priority color mapping
     const priorityColors = {
-      low: 'bg-[#8e8e93]',
-      medium: 'bg-[#ff9500]',
-      high: 'bg-[#ff453a]'
+      low: "bg-[#8e8e93]",
+      medium: "bg-[#ff9500]",
+      high: "bg-[#ff453a]",
     };
 
     // Category display color mapping
-    const categoryNames = {
-      work: 'Work',
-      personal: 'Personal',
-      wellness: 'Wellness'
+    const categoryNames: Record<string, string> = {
+      work: "Work",
+      personal: "Personal",
+      wellness: "Wellness",
     };
 
     el.innerHTML = `
@@ -321,29 +633,29 @@ const wellnessSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 
           aria-label="Toggle Complete"
         >
           <div class="h-6 w-6 rounded-full border-2 flex items-center justify-center transition-all ${
-            task.completed 
-              ? 'border-primary bg-primary text-white' 
-              : 'border-[#cccccc] bg-canvas hover:border-[#999999]'
+            task.completed
+              ? "border-primary bg-primary text-white"
+              : "border-[#cccccc] bg-canvas hover:border-[#999999]"
           }">
-            ${task.completed ? '<svg class="h-[14px] w-[14px] fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M0 11l2-2 5 5L18 3l2 2L7 18z"/></svg>' : ''}
+            ${task.completed ? '<svg class="h-[14px] w-[14px] fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M0 11l2-2 5 5L18 3l2 2L7 18z"/></svg>' : ""}
           </div>
         </button>
 
         <!-- Task Title -->
         <div class="flex-1 min-w-0 pr-4">
-          <span class="text-body-apple font-normal text-ink leading-relaxed tracking-[-0.374px] break-words ${task.completed ? 'line-through text-ink-muted-48' : ''}">
+          <span class="text-body-apple font-normal text-ink leading-relaxed tracking-[-0.374px] break-words ${task.completed ? "line-through text-ink-muted-48" : ""}">
             ${escapeHtml(task.title)}
           </span>
           
-<!-- Metadata tags Row -->
-           <div class="flex items-center space-x-2 mt-3 flex-wrap gap-y-1">
-             <!-- Priority Badge -->
-             <span class="inline-flex items-center space-x-1 px-2 py-[4px] rounded-pill bg-canvas-parchment text-[11px] text-ink-muted-80 border border-hairline font-normal select-none">
-               <span class="h-[8px] w-[8px] rounded-full ${priorityColors[task.priority]}"></span>
-               <span class="capitalize">${task.priority}</span>
-             </span>
-             <!-- Category Badge -->
-             <span class="inline-flex items-center px-2 py-[4px] rounded-pill bg-canvas-parchment text-[11px] text-ink-muted-80 border border-hairline font-normal capitalize">
+          <!-- Metadata tags Row -->
+          <div class="flex items-center space-x-2 mt-3 flex-wrap gap-y-1">
+            <!-- Priority Badge -->
+            <span class="inline-flex items-center space-x-1 px-2 py-[4px] rounded-pill bg-canvas-parchment text-[11px] text-ink-muted-80 border border-hairline font-normal select-none">
+              <span class="h-[8px] w-[8px] rounded-full ${priorityColors[task.priority]}"></span>
+              <span class="capitalize">${task.priority}</span>
+            </span>
+            <!-- Category Badge -->
+            <span class="inline-flex items-center px-2 py-[4px] rounded-pill bg-canvas-parchment text-[11px] text-ink-muted-80 border border-hairline font-normal capitalize">
               ${categoryNames[task.category] || task.category}
             </span>
           </div>
@@ -369,7 +681,7 @@ const wellnessSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 
   }
 
   function escapeHtml(text: string) {
-    const div = document.createElement('div');
+    const div = document.createElement("div");
     div.innerText = text;
     return div.innerHTML;
   }
@@ -377,32 +689,38 @@ const wellnessSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 
   // Render Tasks List
   function render() {
     // Clear dynamic cards
-    const cardElements = taskListContainer.querySelectorAll('.task-item');
-    cardElements.forEach(el => el.remove());
+    const cardElements = taskListContainer.querySelectorAll(".task-item");
+    cardElements.forEach((el) => el.remove());
 
     // Filter Tasks
-    const filtered = tasks.filter(task => {
+    const filtered = tasks.filter((task) => {
       // Category Filter
-      const matchCategory = currentCategoryFilter === 'all' || task.category === currentCategoryFilter;
-      
+      const matchCategory =
+        currentCategoryFilter === "all" ||
+        task.category === currentCategoryFilter;
+
       // Status Filter
       let matchStatus = true;
-      if (currentStatusFilter === 'active') matchStatus = !task.completed;
-      else if (currentStatusFilter === 'completed') matchStatus = task.completed;
-      else if (currentStatusFilter === 'high') matchStatus = task.priority === 'high' && !task.completed;
+      if (currentStatusFilter === "active") matchStatus = !task.completed;
+      else if (currentStatusFilter === "completed")
+        matchStatus = task.completed;
+      else if (currentStatusFilter === "high")
+        matchStatus = task.priority === "high" && !task.completed;
 
       // Search Query
-      const matchSearch = task.title.toLowerCase().includes(currentSearchQuery.toLowerCase());
+      const matchSearch = task.title
+        .toLowerCase()
+        .includes(currentSearchQuery.toLowerCase());
 
       return matchCategory && matchStatus && matchSearch;
     });
 
     // Toggle Empty State
     if (filtered.length === 0) {
-      noTasksState.classList.remove('hidden');
+      noTasksState.classList.remove("hidden");
     } else {
-      noTasksState.classList.add('hidden');
-      
+      noTasksState.classList.add("hidden");
+
       // Sort: uncompleted first, then by priority (high > medium > low)
       const priorityOrder = { high: 3, medium: 2, low: 1 };
       filtered.sort((a, b) => {
@@ -413,7 +731,7 @@ const wellnessSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 
       });
 
       // Insert tasks into container
-      filtered.forEach(task => {
+      filtered.forEach((task) => {
         const itemEl = createTaskElement(task);
         taskListContainer.appendChild(itemEl);
       });
@@ -421,15 +739,15 @@ const wellnessSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 
 
     // Bind event listeners on newly generated elements
     bindTaskEvents();
-    
+
     // Update category card selections in DOM
-    const categoryCards = document.querySelectorAll('.category-card');
-    categoryCards.forEach(card => {
-      const catId = card.getAttribute('data-category');
+    const categoryCards = document.querySelectorAll(".category-card");
+    categoryCards.forEach((card) => {
+      const catId = card.getAttribute("data-category");
       if (catId === currentCategoryFilter) {
-        card.classList.add('active-category');
+        card.classList.add("active-category");
       } else {
-        card.classList.remove('active-category');
+        card.classList.remove("active-category");
       }
     });
 
@@ -438,65 +756,101 @@ const wellnessSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 
 
   function bindTaskEvents() {
     // Toggle checkboxes
-    const toggleButtons = taskListContainer.querySelectorAll('.task-toggle-btn');
-    toggleButtons.forEach(btn => {
-      btn.addEventListener('click', (e) => {
+    const toggleButtons =
+      taskListContainer.querySelectorAll(".task-toggle-btn");
+    toggleButtons.forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
         const target = e.currentTarget as HTMLElement;
-        const id = target.getAttribute('data-id');
-        const task = tasks.find(t => t.id === id);
+        const id = target.getAttribute("data-id");
+        const task = tasks.find((t) => t.id === id);
         if (task) {
+          const originalCompleted = task.completed;
+          // Optimistic UI updates
           task.completed = !task.completed;
-          saveTasks();
           render();
+
+          try {
+            const response = await fetch(`/api/tasks/${id}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ completed: task.completed }),
+            });
+            if (!response.ok) throw new Error();
+          } catch (err) {
+            console.error("Failed to toggle task status:", err);
+            // Rollback
+            task.completed = originalCompleted;
+            render();
+          }
         }
       });
     });
 
     // Delete buttons
-    const deleteButtons = taskListContainer.querySelectorAll('.task-delete-btn');
-    deleteButtons.forEach(btn => {
-      btn.addEventListener('click', (e) => {
+    const deleteButtons =
+      taskListContainer.querySelectorAll(".task-delete-btn");
+    deleteButtons.forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
         const target = e.currentTarget as HTMLElement;
-        const id = target.getAttribute('data-id');
-        const taskTitle = tasks.find(t => t.id === id)?.title ?? 'this task';
-        if (!confirm(`Delete "${taskTitle}"? This cannot be undone.`)) return;
-        tasks = tasks.filter(t => t.id !== id);
-        saveTasks();
+        const id = target.getAttribute("data-id");
+        const task = tasks.find((t) => t.id === id);
+        if (!task) return;
+        if (!confirm(`Delete "${task.title}"? This cannot be undone.`)) return;
+
+        // Optimistic UI updates
+        const originalTasks = [...tasks];
+        tasks = tasks.filter((t) => t.id !== id);
         render();
+
+        try {
+          const response = await fetch(`/api/tasks/${id}`, {
+            method: "DELETE",
+          });
+          if (!response.ok) throw new Error();
+        } catch (err) {
+          console.error("Failed to delete task:", err);
+          // Rollback
+          tasks = originalTasks;
+          render();
+        }
       });
     });
   }
 
   // --- Initial Bindings ---
-  
+
   // Category Cards Filter Clicking
-  const categoryCards = document.querySelectorAll('.category-card');
-  categoryCards.forEach(card => {
-    card.addEventListener('click', () => {
-      const catId = card.getAttribute('data-category') || 'all';
+  const categoryCards = document.querySelectorAll(".category-card");
+  categoryCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const catId = card.getAttribute("data-category") || "all";
       currentCategoryFilter = catId;
       render();
     });
   });
 
   // Status Filter Chips Clicking
-  const filterButtons = document.querySelectorAll('#status-filters .status-chip');
-  filterButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      filterButtons.forEach(b => b.classList.remove('active'));
+  const filterButtons = document.querySelectorAll(
+    "#status-filters .status-chip",
+  );
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      filterButtons.forEach((b) => b.classList.remove("active"));
       const target = e.currentTarget as HTMLElement;
-      target.classList.add('active');
-      
-      const filterVal = target.getAttribute('data-filter') || 'all';
+      target.classList.add("active");
+
+      const filterVal = target.getAttribute("data-filter") || "all";
       currentStatusFilter = filterVal;
       render();
     });
   });
 
   // Search input typing
-  const searchInput = document.getElementById('search-input-field') as HTMLInputElement;
+  const searchInput = document.getElementById(
+    "search-input-field",
+  ) as HTMLInputElement;
   if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
+    searchInput.addEventListener("input", (e) => {
       const target = e.target as HTMLInputElement;
       currentSearchQuery = target.value;
       render();
@@ -504,92 +858,148 @@ const wellnessSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 
   }
 
   // Form selections (Category options)
-  const formCategoryButtons = document.querySelectorAll('#form-category-select .category-select-btn');
-  formCategoryButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      formCategoryButtons.forEach(b => b.classList.remove('active'));
+  const formCategoryButtons = document.querySelectorAll(
+    "#form-category-select .category-select-btn",
+  );
+  formCategoryButtons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      formCategoryButtons.forEach((b) => b.classList.remove("active"));
       const target = e.currentTarget as HTMLElement;
-      target.classList.add('active');
-      selectedFormCategory = target.getAttribute('data-value') || 'work';
+      target.classList.add("active");
+      selectedFormCategory = target.getAttribute("data-value") || "work";
     });
   });
 
   // Form selections (Priority options)
-  const formPriorityButtons = document.querySelectorAll('#form-priority-select .priority-select-btn');
-  formPriorityButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      formPriorityButtons.forEach(b => b.classList.remove('active'));
+  const formPriorityButtons = document.querySelectorAll(
+    "#form-priority-select .priority-select-btn",
+  );
+  formPriorityButtons.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      formPriorityButtons.forEach((b) => b.classList.remove("active"));
       const target = e.currentTarget as HTMLElement;
-      target.classList.add('active');
-      selectedFormPriority = target.getAttribute('data-value') || 'medium';
+      target.classList.add("active");
+      selectedFormPriority = target.getAttribute("data-value") || "medium";
     });
   });
 
   // Create Task Submit
-  const createTaskForm = document.getElementById('create-task-form') as HTMLFormElement;
-  const taskInputField = document.getElementById('task-input-field') as HTMLInputElement;
-  
+  const createTaskForm = document.getElementById(
+    "create-task-form",
+  ) as HTMLFormElement;
+  const taskInputField = document.getElementById(
+    "task-input-field",
+  ) as HTMLInputElement;
+
   if (createTaskForm && taskInputField) {
-    createTaskForm.addEventListener('submit', (e) => {
+    createTaskForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const title = taskInputField.value.trim();
       if (!title) return;
 
+      // Reset Form title, keep category/priority
+      taskInputField.value = "";
+
+      const tempId = "temp-" + Date.now().toString();
       const newTask: Task = {
-        id: Date.now().toString(),
+        id: tempId,
+        userId: "", // Associated by backend
         title,
         category: selectedFormCategory,
-        priority: selectedFormPriority as 'low' | 'medium' | 'high',
-        completed: false
+        priority: selectedFormPriority as "low" | "medium" | "high",
+        completed: false,
       };
 
+      // Optimistic update
       tasks.push(newTask);
-      saveTasks();
-      
-      // Reset Form title, keep category/priority
-      taskInputField.value = '';
-      
+
       // Reset filters so new task is visible immediately
-      currentCategoryFilter = 'all';
-      currentStatusFilter = 'all';
-      
+      currentCategoryFilter = "all";
+      currentStatusFilter = "all";
+
       // Reset active selections in DOM
-      filterButtons.forEach(b => {
-        if (b.getAttribute('data-filter') === 'all') b.classList.add('active');
-        else b.classList.remove('active');
+      filterButtons.forEach((b) => {
+        if (b.getAttribute("data-filter") === "all") b.classList.add("active");
+        else b.classList.remove("active");
       });
 
       render();
+
+      try {
+        const response = await fetch("/api/tasks", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title,
+            category: selectedFormCategory,
+            priority: selectedFormPriority,
+          }),
+        });
+        if (!response.ok) throw new Error();
+        const savedTask = await response.json();
+        // Update the temp ID with the real database ID
+        const taskIndex = tasks.findIndex((t) => t.id === tempId);
+        if (taskIndex !== -1) {
+          tasks[taskIndex] = savedTask;
+          render();
+        }
+      } catch (err) {
+        console.error("Failed to create task on server:", err);
+        // Rollback
+        tasks = tasks.filter((t) => t.id !== tempId);
+        render();
+      }
     });
   }
 
   // --- Sticky Bar Scrolling & Actions ---
-  
+
   // Throttle Scroll Event for Sticky Bar visibility
-  window.addEventListener('scroll', () => {
+  window.addEventListener("scroll", () => {
     const scrollPos = window.scrollY;
     // Show sticky bar after scrolling past the hero header area
-    if (scrollPos > 400 && tasks.length > 0) {
-      stickyBar.classList.remove('translate-y-full');
+    // Only show if the user is authenticated and has tasks
+    const isDashboardVisible =
+      !authenticatedDashboard.classList.contains("hidden");
+    if (scrollPos > 400 && tasks.length > 0 && isDashboardVisible) {
+      stickyBar.classList.remove("translate-y-full");
     } else {
-      stickyBar.classList.add('translate-y-full');
+      stickyBar.classList.add("translate-y-full");
     }
   });
 
   // Clear Completed Tasks
   if (stickyClearBtn) {
-    stickyClearBtn.addEventListener('click', () => {
-      tasks = tasks.filter(t => !t.completed);
-      saveTasks();
+    stickyClearBtn.addEventListener("click", async () => {
+      const originalTasks = [...tasks];
+      const completedTasksCount = tasks.filter((t) => t.completed).length;
+      if (completedTasksCount === 0) return;
+
+      // Optimistic update
+      tasks = tasks.filter((t) => !t.completed);
       render();
+
+      try {
+        const response = await fetch("/api/tasks", {
+          method: "DELETE",
+        });
+        if (!response.ok) throw new Error();
+      } catch (err) {
+        console.error("Failed to clear completed tasks on server:", err);
+        // Rollback
+        tasks = originalTasks;
+        render();
+      }
     });
   }
 
   // Scroll to input on clicking bottom bar CTA
   if (stickyScrollTopBtn) {
-    stickyScrollTopBtn.addEventListener('click', () => {
+    stickyScrollTopBtn.addEventListener("click", () => {
       if (taskInputField) {
-        document.getElementById('dashboard')?.scrollIntoView({ behavior: 'smooth' });
+        document
+          .getElementById("dashboard")
+          ?.scrollIntoView({ behavior: "smooth" });
         setTimeout(() => {
           taskInputField.focus();
         }, 300);
@@ -597,7 +1007,139 @@ const wellnessSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 
     });
   }
 
+  // --- Authentication Integrations ---
+
+  const client_id = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID;
+  const isMockMode = !client_id || client_id === "mock";
+
+  // Token login handler
+  async function loginWithToken(credential: string) {
+    try {
+      const response = await fetch("/api/auth/google", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ credential }),
+      });
+      if (response.ok) {
+        const result = await response.json();
+        // Notify other components (GlobalNav) of login state change
+        window.dispatchEvent(
+          new CustomEvent("taskflow-auth-change", {
+            detail: { loggedIn: true, user: result.user },
+          }),
+        );
+        await checkAuthAndLoad();
+      } else {
+        throw new Error("Authentication failed");
+      }
+    } catch (e) {
+      console.error(e);
+      alert("Login failed. Please try again.");
+    }
+  }
+
+  // Global callback for real Google client
+  (window as any).handleCredentialResponse = async (response: any) => {
+    await loginWithToken(response.credential);
+  };
+
+  function initGoogleAuth() {
+    if (isMockMode) {
+      document
+        .getElementById("google-signin-btn-container")
+        ?.classList.add("hidden");
+      mockSigninTriggerBtn?.classList.remove("hidden");
+    } else {
+      document
+        .getElementById("google-signin-btn-container")
+        ?.classList.remove("hidden");
+      mockSigninTriggerBtn?.classList.add("hidden");
+
+      if ((window as any).google?.accounts?.id) {
+        (window as any).google.accounts.id.initialize({
+          client_id: client_id,
+          callback: (window as any).handleCredentialResponse,
+        });
+        (window as any).google.accounts.id.renderButton(
+          document.getElementById("google-signin-btn-container"),
+          {
+            theme: "outline",
+            size: "large",
+            shape: "pill",
+            text: "signin_with",
+          },
+        );
+      } else {
+        setTimeout(initGoogleAuth, 250);
+      }
+    }
+  }
+
+  // Mock chooser triggers
+  if (mockSigninTriggerBtn) {
+    mockSigninTriggerBtn.addEventListener("click", () => {
+      mockAuthModal.classList.remove("hidden");
+    });
+  }
+
+  if (closeMockModalBtn) {
+    closeMockModalBtn.addEventListener("click", () => {
+      mockAuthModal.classList.add("hidden");
+    });
+  }
+
+  const mockLoginButtons = document.querySelectorAll(".mock-login-btn");
+  mockLoginButtons.forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      const target = e.currentTarget as HTMLElement;
+      const userKey = target.getAttribute("data-user");
+      if (userKey) {
+        mockAuthModal.classList.add("hidden");
+        await loginWithToken(userKey);
+      }
+    });
+  });
+
+  // Check login state and toggle views
+  async function checkAuthAndLoad() {
+    try {
+      const response = await fetch("/api/auth/me");
+      if (response.ok) {
+        authGateContainer.classList.add("hidden");
+        authenticatedDashboard.classList.remove("hidden");
+
+        await loadTasks();
+        render();
+      } else {
+        authGateContainer.classList.remove("hidden");
+        authenticatedDashboard.classList.add("hidden");
+        tasks = [];
+        render();
+      }
+    } catch (e) {
+      console.error("Auth verification error:", e);
+      authGateContainer.classList.remove("hidden");
+      authenticatedDashboard.classList.add("hidden");
+    }
+  }
+
+  // Custom Events from external elements
+  window.addEventListener("taskflow-auth-change", async () => {
+    await checkAuthAndLoad();
+  });
+
+  window.addEventListener("taskflow-trigger-login", () => {
+    if (isMockMode) {
+      mockAuthModal.classList.remove("hidden");
+    } else {
+      (window as any).google?.accounts?.id?.prompt();
+    }
+  });
+
   // --- Start Up ---
-  loadTasks();
-  render();
+  async function init() {
+    initGoogleAuth();
+    await checkAuthAndLoad();
+  }
+  init();
 </script>
