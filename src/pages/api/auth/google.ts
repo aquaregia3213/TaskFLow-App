@@ -58,7 +58,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       const payload = await response.json();
 
       // Verify audience matches if Client ID is configured in prod
-      const client_id = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID;
+      const client_id = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || "996129309025-movosf3ae8u20mj9vra27iuhap9jgci2.apps.googleusercontent.com";
       if (client_id && client_id !== 'mock' && payload.aud !== client_id) {
         return new Response(JSON.stringify({ error: 'Token audience mismatch' }), {
           status: 401,

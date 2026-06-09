@@ -1009,7 +1009,7 @@ const wellnessSvg = `<svg class="h-[22px] w-[22px]" fill="none" viewBox="0 0 24 
 
   // --- Authentication Integrations ---
 
-  const client_id = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID;
+  const client_id = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || "996129309025-movosf3ae8u20mj9vra27iuhap9jgci2.apps.googleusercontent.com";
   const isMockMode = !client_id || client_id === "mock";
 
   // Token login handler
