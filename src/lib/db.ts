@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import seedData from '../data/tasks.json';
 
 export interface User {
   id: string;
@@ -22,7 +23,8 @@ export interface DbSchema {
   tasks: Task[];
 }
 
-const dbPath = path.resolve('src/data/tasks.json');
+const isNetlify = !!process.env.NETLIFY;
+const dbPath = isNetlify ? '/tmp/tasks.json' : path.resolve('src/data/tasks.json');
 
 // Default Seed Tasks specific to a user
 const defaultTasks = (userId: string): Task[] => [
@@ -51,11 +53,7 @@ async function ensureDbExists() {
     }
   } catch {
     // File doesn't exist or is invalid JSON
-    const newSchema: DbSchema = {
-      users: {},
-      tasks: []
-    };
-    await fs.writeFile(dbPath, JSON.stringify(newSchema, null, 2), 'utf-8');
+    await fs.writeFile(dbPath, JSON.stringify(seedData, null, 2), 'utf-8');
   }
 }
 
